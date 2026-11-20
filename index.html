@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>게임 화면</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./play.js" defer></script>
+  </head>
+  <body>
+    <main class="game-screen" aria-label="게임 화면">
+      <header class="game-header" aria-label="게임 상태">
+        <div class="status status--hp" role="img" aria-label="에너지 82">
+          <img class="status__icon" src="./images/hp icon.svg" alt="" />
+          <div class="status__track">
+            <img src="./images/hp b bar.svg" alt="" />
+            <img class="status__fill" src="./images/hp bar.svg" alt="" />
+          </div>
+          <img class="status__value" src="./images/hp num.png" alt="" />
+        </div>
+
+        <div class="status status--hearts" role="img" aria-label="하트 52">
+          <img class="status__icon" src="./images/hearts icon.svg" alt="" />
+          <div class="status__track">
+            <img src="./images/hearts b bar.svg" alt="" />
+            <img class="status__fill" src="./images/hearts bar.svg" alt="" />
+          </div>
+          <img class="status__value" src="./images/hearts num.png" alt="" />
+        </div>
+
+        <div class="balance" role="img" aria-label="소지금 8000">
+          <img src="./images/money icon.svg" alt="" />
+          <img class="balance__value" src="./images/moneu num.png" alt="" />
+        </div>
+      </header>
+
+      <img
+        class="scene-image scene-image--windows"
+        src="./images/window.svg"
+        alt=""
+      />
+      <img
+        class="scene-image scene-image--cabinet"
+        src="./images/cabinet.svg"
+        alt=""
+      />
+      <img
+        class="scene-image scene-image--character"
+        src="./images/main char.svg"
+        alt="게임 캐릭터"
+      />
+    </main>
+  </body>
+</html>

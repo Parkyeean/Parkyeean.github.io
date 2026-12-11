@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1일차 아침 교실</title>
+  <meta name="claude:search" content="픽셀아트 학교생활 시뮬레이션 게임. 방향키로 교실과 매점을 걸어다니며 음식을 고르고, 수업 중 공부·폰·게임을 선택하고, 친구들과 PC방에서 방향키 리듬 게임을 한다.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen" aria-label="픽셀 게임 화면">
+<div class="outdoors" role="img" aria-label="나무가 늘어선 길" hidden><img class="outdoors-frame" alt="" src="assets/new-107.png"><img class="lunch-bird" alt="" style="--x:982;--y:0;--width:27" src="assets/lunch-bird-101.png"><img class="lunch-bird" alt="" style="--x:982;--y:0;--width:27" src="assets/lunch-bird-102.png"></div>
+<div class="hud">      <div class="hp-status" role="img" aria-label="HP 70"><img alt="" src="assets/hp-v2-base.png"><span class="hp-fill"></span><span class="hp-value" aria-hidden="true"></span></div>
+      <img class="money" alt="소지금 20,000달러" width="192" height="60"
+           style="--x:316; --y:12; --width:192"
+           src="assets/money.png">
+      <span class="money-value" hidden></span>
+      <img class="hearts" alt="분홍 하트 1개, 빨간 하트 5개" width="201" height="51"
+           style="--x:508; --y:12; --width:201"
+           src="assets/hearts.png">
+      <img class="day" alt="1일차" width="81" height="39"
+           style="--x:799; --y:27; --width:81"
+           src="assets/day-1.png">
+      <img class="clock" alt="게임 시간 오전 8시 0분" width="63" height="63"
+           style="--x:886; --y:18; --width:63"
+           src="assets/clock.png">
+      <img class="hand" alt="" width="3" height="27"
+           style="--x:916; --y:24; --width:3"
+           src="assets/clock-hand.png"></div>
+      <img class="morning" alt="Good morning" width="288" height="63"
+           style="--x:18; --y:141; --width:288"
+           src="assets/good-morning.png">
+      <img class="classroom" alt="햇빛이 들어오는 교실" width="1131" height="213"
+           style="--x:0; --y:192; --width:1131"
+           src="assets/classroom.png">
+      <img class="player" alt="주인공" width="24" height="66"
+           style="--x:117; --y:303; --width:24"
+           src="assets/player-front.png">
+    <img class="hall-friend" alt="파란 옷 친구" hidden>
+    <img class="hall-friend" alt="초록 옷 친구" hidden>
+<img class="day1-greeting" hidden alt="비 오는 아침이네…" style="--x:362;--y:424;--width:236" src="assets/new-108.png">
+<img class="day2-tired" alt="어제 늦게 잤더니 너무 피곤해… 카페인이 필요해…" hidden style="--x:238.75;--y:418;--width:482.5" src="assets/day2-tired.png">
+<section class="shop" aria-label="매점" hidden>
+<div class="shop-room">
+<img class="shop-background" alt="" style="--x:0;--y:0;--width:381" src="assets/shop-entrance.png">
+<img class="shop-staff" alt="">
+<img class="shop-counter" alt="" style="--x:39;--y:60;--width:108" src="assets/shop-counter.png">
+<img class="shop-customer" alt="학생">
+<img class="shop-customer" alt="학생">
+<img class="shop-customer" alt="학생">
+<img class="shop-customer" alt="학생">
+<img class="shop-customer" alt="학생">
+<img class="shop-customer" alt="학생">
+<img class="shop-customer" alt="학생">
+<img class="shop-customer" alt="학생">
+<img class="shop-customer" alt="학생">
+<img class="shop-friend" alt="파란 옷 친구" hidden>
+<img class="shop-friend" alt="초록 옷 친구" hidden>
+<img class="shop-player" alt="주인공">
+<img class="shop-sign" alt="" style="--x:12;--y:225;--width:222" src="assets/shop-sign.png">
+</div>
+<img class="shop-dialogue" alt="라면 냄새 너무 좋다… 뭐 먹을지 둘러볼까?" hidden style="--x:192;--y:381;--width:579" src="assets/shop-dialogue.png">
+<img class="food-comment" alt="" role="status" hidden>
+<section class="products" aria-label="매점 상품" hidden>
+<div class="product-menu" data-menu="day1-before" role="group" aria-label="1일차 1교시 전 매점" style="--menu-top:119;--menu-height:331" hidden>
+  <img class="product-menu-art" alt="" src="assets/products-day1-before.png">
+  <button class="product-choice" type="button" data-food-src="assets/top-pick-ramen.png" aria-label="편의점 떡볶이" style="--item-left:8.1250%;--item-top:32.6284%;--item-width:16.2500%;--item-height:41.6918%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/ramen.png" aria-label="컵라면" style="--item-left:30.4167%;--item-top:32.6284%;--item-width:11.2500%;--item-height:41.6918%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/eggs.png" aria-label="반숙란" style="--item-left:45.0000%;--item-top:58.6103%;--item-width:15.9375%;--item-height:19.9396%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/snack.png" aria-label="과자" style="--item-left:65.0000%;--item-top:35.9517%;--item-width:10.9375%;--item-height:42.5982%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/bread.png" aria-label="편의점빵" style="--item-left:80.4167%;--item-top:35.9517%;--item-width:13.7500%;--item-height:45.3172%"></button>
+</div>
+<div class="product-menu" data-menu="day1-after" role="group" aria-label="1일차 1교시 후 매점" style="--menu-top:121;--menu-height:330" hidden>
+  <img class="product-menu-art" alt="" src="assets/products-day1-after.png">
+  <button class="product-choice" type="button" data-food-src="assets/ramen.png" aria-label="컵라면" style="--item-left:10.7292%;--item-top:35.7576%;--item-width:11.2500%;--item-height:41.8182%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/eggs.png" aria-label="반숙란" style="--item-left:26.2500%;--item-top:56.3636%;--item-width:15.9375%;--item-height:20.0000%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/sausage.png" aria-label="핫바" style="--item-left:45.6250%;--item-top:27.2727%;--item-width:5.0000%;--item-height:49.0909%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/choco-pixel.png" aria-label="초코송이" style="--item-left:56.2500%;--item-top:53.6364%;--item-width:11.2500%;--item-height:22.7273%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/bread.png" aria-label="편의점빵" style="--item-left:72.1875%;--item-top:34.5455%;--item-width:13.7500%;--item-height:45.4545%"></button>
+</div>
+<div class="product-menu" data-menu="day2-before" role="group" aria-label="2일차 1교시 전 매점" style="--menu-top:121;--menu-height:330" hidden>
+  <img class="product-menu-art" alt="" src="assets/products-day2-before.png">
+  <button class="product-choice" type="button" data-food-src="assets/drink-123.png" aria-label="카페라떼" style="--item-left:17.7083%;--item-top:38.7879%;--item-width:7.5000%;--item-height:43.0303%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/drink-122.png" aria-label="편의점커피" style="--item-left:33.6458%;--item-top:37.8788%;--item-width:8.1250%;--item-height:40.9091%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/drink-121.png" aria-label="에너지드링크" style="--item-left:51.0417%;--item-top:38.7879%;--item-width:5.6250%;--item-height:43.6364%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/drink-120.png" aria-label="녹차" style="--item-left:68.4375%;--item-top:25.1515%;--item-width:6.2500%;--item-height:60.0000%"></button>
+</div>
+<div class="product-menu" data-menu="day2-after" role="group" aria-label="2일차 1교시 후 매점" style="--menu-top:125;--menu-height:328" hidden>
+  <img class="product-menu-art" alt="" src="assets/products-day2-after.png">
+  <button class="product-choice" type="button" data-food-src="assets/drink-123.png" aria-label="카페라떼" style="--item-left:12.3958%;--item-top:29.2683%;--item-width:6.8750%;--item-height:43.9024%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/drink-122.png" aria-label="편의점커피" style="--item-left:22.3958%;--item-top:32.0122%;--item-width:8.1250%;--item-height:41.1585%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/drink-121.png" aria-label="에너지드링크" style="--item-left:33.3333%;--item-top:31.0976%;--item-width:5.0000%;--item-height:42.0732%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/drink-120.png" aria-label="녹차" style="--item-left:42.3958%;--item-top:22.8659%;--item-width:5.3125%;--item-height:51.2195%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/break-snack-130.png" aria-label="바나나" style="--item-left:75.0000%;--item-top:35.9756%;--item-width:10.2083%;--item-height:34.4512%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/break-snack-132.png" aria-label="딸기 샌드위치" style="--item-left:68.2292%;--item-top:32.0122%;--item-width:6.8750%;--item-height:37.5000%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/break-snack-131.png" aria-label="삼각김밥" style="--item-left:51.3542%;--item-top:27.4390%;--item-width:15.3125%;--item-height:42.9878%"></button>
+</div>
+<div class="product-menu" data-menu="day2-lunch" role="group" aria-label="2일차 점심시간 매점" style="--menu-top:119;--menu-height:333" hidden>
+  <img class="product-menu-art" alt="" src="assets/products-day2-lunch.png">
+  <button class="product-choice" type="button" data-food-src="assets/lunch2-159.png" aria-label="컵라면" style="--item-left:11.2500%;--item-top:35.1351%;--item-width:11.2500%;--item-height:41.4414%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/lunch2-160.png" aria-label="삼각김밥" style="--item-left:25.7292%;--item-top:37.2372%;--item-width:13.7500%;--item-height:36.6366%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/eggs.png" aria-label="반숙란" style="--item-left:42.7083%;--item-top:50.1502%;--item-width:20.3125%;--item-height:25.2252%"></button>
+  <button class="product-choice" type="button" data-food-src="assets/lunch2-158.png" aria-label="짜파게티" style="--item-left:65.6250%;--item-top:35.1351%;--item-width:15.3125%;--item-height:44.1441%"></button>
+</div>
+<button class="skip-meal" type="button" hidden>돈이 없어… 그냥 굶는다</button>
+</section>
+<div class="food-decision" role="group" aria-label="건강식 선택" hidden>
+<img class="food-decision-art" alt="" style="--x:0;--y:0;--width:534" src="assets/food-decision.png">
+<button class="food-keep" type="button" aria-label="그대로 선택한다"></button>
+<button class="food-change" type="button" aria-label="선택을 바꾼다"></button>
+</div>
+<template id="eat-template"><style>.panel { position: absolute; inset: 22.4% 0 auto; aspect-ratio: 320/111; }
+.panel > img.background, .wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panel > .snack { position: absolute; left: 29%; top: 23.5%; width: 11.5%; }
+:host(.home-meal) .panel > .snack { left: 30.34%; top: 33.5%; width: 9.375%; height: 27%; }
+:host(.home-meal) .panel[data-done] { top: 25.1%; }
+.eat { position: absolute; left: 29%; top: 73%; width: 12.2%; aspect-ratio: 156/64; border: .32cqw solid black; background: transparent; color: black; font: italic 4cqw/1 monospace; cursor: pointer; }
+.eat { border:0; padding:0; height:auto; aspect-ratio:auto; }
+.eat img { display:block; width:100%; }
+.eat:focus-visible { outline: 2px solid #492b52; outline-offset: 3px; }
+.face { position: absolute; left: 46%; top: 36%; width: 8.75%; }
+.flowers { position: absolute; left: 59.4%; top: 39.6%; width: 17.5%; }
+.flowers img { width:19.64%; margin-right:7.14%; }
+.flowers img:not([hidden]) { animation: flower-turn var(--spin, 1.2s) steps(12, end) infinite; }
+.panel[data-done] .flowers img { animation-play-state: paused; }
+@keyframes flower-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .flowers img:not([hidden]) { animation: none; } }
+.flowers img:last-child { margin:0; }
+.face, .flowers { transition: left 580ms ease-out; }
+.panel[data-done] .face { left: 60%; }
+.panel[data-done] .flowers { left: 73%; }
+.panel[data-done] .result { animation: caption-appear 580ms step-end both; }
+@keyframes caption-appear { from { opacity: 0; } to { opacity: 1; } }
+.result { position: absolute; left: 2.15%; top: 42.3%; width: 51.25%; }
+
+.snack { height:43%; object-fit:contain; } img,canvas {image-rendering:pixelated;} [hidden]{display:none!important;}</style><section class="panel" aria-label="과자 먹기">
+  <img class="background" alt="">
+  <canvas class="wave" width="320" height="111" aria-hidden="true"></canvas><img hidden class="gradient-source" alt="">
+  <img class="snack" alt="과자">
+  <button class="eat" type="button" aria-label="EAT"><img alt=""></button>
+  <img class="face" alt="">
+  <div class="flowers"><img hidden alt="꽃"><img hidden alt="꽃"><img hidden alt="꽃"><img hidden alt="꽃"></div>
+  <img class="result" alt="THIS IS INSANELY GOOD!" hidden>
+</section></template>
+<section class="eating" aria-label="음식 먹기" hidden>
+</section>
+</section>
+<section class="lesson" aria-label="1교시 교실" hidden>
+<canvas class="lesson-text" width="321" height="101" aria-label="칠판 수업 내용"></canvas>
+<div class="lesson-clock" aria-label="1교시 진행 시계">
+<img class="lesson-clock-label" alt="" style="--x:787;--y:104.4;--width:87" src="assets/class-label.png">
+<img class="lesson-clock-face" alt="" style="--x:886;--y:92.4;--width:63" src="assets/clock.png">
+<img class="lesson-clock-rainbow" alt="" hidden style="--x:886;--y:92.4;--width:63" src="assets/rainbow-clock.png">
+<img class="lesson-hand hand" alt="" style="--x:916;--y:98.4;--width:3" src="assets/clock-hand.png">
+</div>
+<img class="lesson-black" alt="" style="--x:288;--y:161;--width:384" src="assets/lesson-black.png">
+<img class="lesson-backdrop" alt="" style="--x:288;--y:161;--width:384" src="assets/lesson-backdrop.png">
+<img class="lesson-room" alt="" style="--x:288;--y:161;--width:384" src="assets/lesson-classroom.png">
+<img class="day3-frame" alt="" style="--x:543;--y:164;--width:30" src="assets/new-291.png">
+<div class="teacher-speaking" aria-hidden="true" hidden>
+<img class="speech-square" alt="" style="--speech-delay:0ms;--x:390;--y:176;--width:3" src="assets/speech-square.png">
+<img class="speech-square" alt="" style="--speech-delay:120ms;--x:396;--y:182;--width:3" src="assets/speech-square.png">
+<img class="speech-square" alt="" style="--speech-delay:240ms;--x:405;--y:173;--width:3" src="assets/speech-square.png">
+<img class="speech-square" alt="" style="--speech-delay:360ms;--x:405;--y:179;--width:3" src="assets/speech-square.png">
+<img class="speech-square" alt="" style="--speech-delay:480ms;--x:414;--y:182;--width:3" src="assets/speech-square.png">
+<img class="speech-square" alt="" style="--speech-delay:600ms;--x:420;--y:176;--width:3" src="assets/speech-square.png">
+</div>
+<img class="lesson-teacher" alt="" style="--x:396;--y:191;--width:96" src="assets/lesson-teacher.png">
+<img class="lesson-podium" alt="" style="--x:393;--y:227;--width:33" src="assets/podium.png">
+<img class="lesson-student" alt="" style="--x:381;--y:236;--width:24" src="assets/seat-student-1.png">
+<img class="lesson-student" alt="" style="--x:465;--y:233;--width:24" src="assets/seat-student-2.png">
+<img class="lesson-student" alt="" style="--x:549;--y:230;--width:24" src="assets/seat-student-3.png">
+<img class="lesson-student" alt="" style="--x:342;--y:288;--width:24" src="assets/seat-student-4.png">
+<img class="lesson-student" alt="" style="--x:426;--y:291;--width:24" src="assets/seat-student-5.png">
+<img class="lesson-student" alt="" style="--x:510;--y:294;--width:24" src="assets/seat-student-6.png">
+<img class="lesson-student" alt="" style="--x:597;--y:291;--width:24" src="assets/seat-student-2.png">
+<div class="sleepy-class" hidden aria-label="졸고 있는 1교시 교실">
+<div class="sleepy-center"></div>
+<img class="sleepy-letters" alt="" style="--x:347;--y:211;--width:147" src="assets/chat-274.png">
+</div><div class="wake-lids" hidden aria-hidden="true"></div>
+<img class="late-line" alt="" hidden style="--x:275;--y:416;--width:420.20000000000005" src="assets/chat-185.png">
+<img class="friend-face-line" alt="" hidden style="--x:275;--y:416;--width:420.20000000000005" src="assets/chat-186.png">
+<img class="report-teacher-line quiz-dialogue" alt="" hidden style="--x:326;--y:94;--width:235" src="assets/report-centered.png">
+<div class="mirror-view" hidden>
+<img alt="거울 속 얼굴" style="--x:706;--y:225;--width:108" src="assets/new-285.png">
+<img alt="좀 부은 건가? 안색이 오늘따라 안 좋긴 하네." style="--x:298;--y:402;--width:364.8" src="assets/new-284.png">
+</div>
+<div class="mirror-question" role="group" aria-label="헐 내 얼굴이 왜? 거울볼까?" hidden>
+<img class="mirror-art" alt="" style="--x:0;--y:0;--width:573" src="assets/chat-188.png">
+<button class="lesson-choice mirror-yes" aria-label="Yes" type="button"></button>
+<button class="lesson-choice mirror-no" aria-label="No" type="button"></button></div>
+<img class="lesson-notice" alt="1교시 시작" style="--x:272;--y:416;--width:417" src="assets/lesson-notice.png">
+<div class="lesson-caffeine" role="group" aria-label="너무 졸려. 하나 더 사러 갈까?" hidden>
+<img class="caffeine-question-art" alt="" style="--x:0;--y:0;--width:621" src="assets/caffeine-127.png">
+<button class="lesson-choice caffeine-yes" type="button" aria-label="Yes"></button>
+<button class="lesson-choice caffeine-no" type="button" aria-label="No"></button>
+</div>
+<div class="lesson-nap-line" role="status" hidden>
+<img class="nap-card" alt="그럼 좀 자고 일어나야겠다." style="--x:0;--y:0;--width:444" src="assets/caffeine-129.png">
+</div>
+<img class="lesson-nap-student" alt="" hidden style="--x:425;--y:307;--width:33" src="assets/break-seated-2.png">
+<div class="lesson-bored" role="status" hidden>
+<img class="lesson-bored-card" alt="너무 지루해…" style="--x:272;--y:416;--width:417" src="assets/bored-thought.png">
+</div>
+<div class="lesson-phone" role="group" aria-label="잠시 폰할까?" hidden>
+<img class="lesson-phone-card" alt="" style="--x:0;--y:0;--width:417" src="assets/thought-box.png">
+<img class="lesson-study-card" alt="" hidden style="--x:0;--y:0;--width:420" src="assets/return-to-study.png">
+<img class="lesson-resume-card" alt="" hidden style="--x:0;--y:0;--width:417" src="assets/resume-study.png">
+<img class="lesson-game-card" alt="" hidden style="--x:0;--y:0;--width:417" src="assets/play-game.png">
+<img class="lesson-phone-text" alt="" style="--x:0;--y:0;--width:204" src="assets/phone-thought.png">
+<img class="lesson-memory-card" alt="" hidden style="--x:0;--y:0;--width:579" src="assets/remember-activity.png">
+<button class="lesson-choice lesson-yes" type="button" aria-label="Yes"></button>
+<button class="lesson-choice lesson-no" type="button" aria-label="No"></button>
+</div>
+<div class="lesson-device" role="group" aria-label="휴대폰 릴스" hidden>
+<div class="lesson-phone-display">
+<img class="lesson-phone-frame" alt="" style="--x:0;--y:0;--width:177" src="assets/phone-frame.png">
+<canvas class="phone-pixels" width="59" height="131" aria-hidden="true"></canvas>
+</div>
+<div class="phone-reels"></div>
+</div>
+<div class="lesson-study" role="group" aria-label="책상과 연습장" hidden>
+<img class="study-desk" alt="" style="--x:97;--y:110;--width:669" src="assets/study-desk.png">
+<div class="study-book">
+<img class="study-page" alt="" style="--x:0;--y:0;--width:459" src="assets/study-book.png">
+<img class="study-page" alt="" hidden style="--x:0;--y:0;--width:462" src="assets/study-book-2.png">
+<canvas class="study-ink" width="459" height="306" aria-label="연필로 낙서할 수 있는 책"></canvas>
+</div>
+<button class="study-pencil" aria-label="연필 잡기" aria-pressed="false" type="button"><img class="study-pencil-art" alt="" style="--x:0;--y:0;--width:15" src="assets/study-pencil.png"></button>
+<button class="study-page-turn study-previous" aria-label="이전 페이지" type="button" hidden>‹</button>
+<button class="study-page-turn study-next" aria-label="다음 페이지" type="button">›</button>
+<img class="held-pencil" alt="" hidden style="--x:0;--y:0;--width:15" src="assets/study-pencil.png">
+</div>
+<div class="lesson-game-stage" aria-label="점프 게임" hidden>
+<div class="lesson-game">
+<img class="jump-background" alt="" style="--x:0;--y:0;--width:648" src="assets/jump-background.png">
+<canvas class="jump-canvas" width="216" height="96" aria-label="스페이스바로 점프"></canvas>
+<div class="jump-score" role="img" aria-label="생존 시간 0초"></div>
+<img class="jump-instruction" alt="Space bar / jump" style="--x:0;--y:0;--width:252" src="assets/jump-instruction.png">
+</div>
+</div>
+<div class="lesson-end" aria-label="1교시 끝" hidden>
+<img class="finish-class-label" alt="" style="--x:339;--y:102;--width:108" src="assets/finish-class-label.png">
+<div class="finish-clock-motion">
+<img class="finish-clock" alt="" style="--x:443;--y:86;--width:63" src="assets/clock.png">
+<img class="finish-clock-hand" alt="" style="--x:473;--y:92;--width:3" src="assets/clock-hand.png">
+</div>
+<img class="finish-label" alt="" style="--x:524;--y:102;--width:108" src="assets/finish-label.png">
+<img class="finish-card" alt="" style="--x:275;--y:416;--width:417" src="assets/thought-box.png">
+<img class="finish-text" alt="1교시 끝" style="--x:301;--y:443;--width:135" src="assets/finish-text.png">
+<img class="finish-home" alt="이제 집에 갈 시간" hidden style="--x:321;--y:416;--width:318" src="assets/chat-181.png">
+<img class="finish-lunch" alt="점심시간이다" hidden style="--x:275;--y:416;--width:417" src="assets/lunch-notice.png">
+</div>
+<div class="lesson-break" aria-label="쉬는 시간" hidden>
+<img class="break-seated" alt="" style="--x:381;--y:253;--width:30" src="assets/break-seated-1.png">
+<img class="break-seated" alt="" style="--x:465;--y:253;--width:33" src="assets/break-seated-2.png">
+<img class="break-seated" alt="" style="--x:507;--y:307;--width:30" src="assets/break-seated-1.png">
+<img class="study-sleeper" alt="" style="--x:548;--y:250;--width:30" src="assets/break-seated-1.png">
+<img class="study-sleeper" alt="" style="--x:341;--y:307;--width:33" src="assets/break-seated-2.png">
+<img class="lunch-study-caption" alt="교실와서 공부중 ..." hidden style="--x:271.5;--y:416;--width:417" src="assets/lunch-study-caption.png">
+<img class="break-friend break-friend-blue" alt="" style="--x:384;--y:274;--width:24.0" src="assets/friend-blue.png">
+<img class="break-friend break-friend-green" alt="" style="--x:461;--y:258;--width:24.0" src="assets/friend-green.png">
+<div class="break-invite" role="group" aria-label="매점 갈래?" hidden>
+<img class="break-card" alt="" style="--x:0;--y:0;--width:417" src="assets/break-invite.png">
+<button class="lesson-choice break-yes" type="button" aria-label="Yes"></button>
+<button class="lesson-choice break-no" type="button" aria-label="No"></button>
+</div>
+<div class="solo-lunch-question" role="group" aria-label="따라간다 또는 혼자 급식 먹는다" hidden>
+<img class="solo-lunch-art" alt="" style="--x:0;--y:0;--width:738" src="assets/solo-lunch-question.png">
+<button class="lesson-choice solo-follow" type="button" aria-label="따라간다"></button>
+<button class="lesson-choice solo-eat" type="button" aria-label="혼자 급식 먹는다"></button>
+</div>
+</div>
+<img class="quiz-announcement quiz-dialogue" alt="오늘 쪽지시험이다." hidden style="--x:286.5;--y:99.8;--width:157.5" src="assets/quiz-announcement-spaced.png">
+<img class="quiz-instructions quiz-dialogue" alt="책상 위엔 필기구만 남겨 둬. 나머지는 다 넣고." hidden style="--x:286.5;--y:99.8;--width:351.0" src="assets/quiz-instructions-spaced.png">
+<div class="quiz-desk" aria-label="쪽지시험 시험지" hidden>
+<img class="quiz-desk-art" alt="" style="--x:0;--y:0;--width:612" src="assets/quiz-154.png">
+<img class="quiz-pencil" alt="" style="--x:0;--y:0;--width:93" src="assets/quiz-153.png">
+<img class="quiz-desk-art quiz-hand" alt="" style="--x:0;--y:0;--width:612" src="assets/quiz-154.png">
+</div>
+<div class="quiz-pause" hidden aria-hidden="true"></div>
+<button class="quiz-call quiz-dialogue" type="button" aria-label="채점 다 했으니 나와서 점수 확인해" hidden><img class="quiz-call-art" alt="" style="--x:0;--y:0;--width:1098" src="assets/quiz-call-spaced.png"></button>
+<div class="quiz-report" role="img" aria-label="시험 점수 확인" hidden><img class="quiz-report-art" alt="" style="--x:0;--y:0;--width:396" src="assets/quiz-report.png"><img class="quiz-report-paper" alt="" hidden style="--x:0;--y:0;--width:291" src="assets/lunch2-165.png"><img class="quiz-followup-art" alt="" hidden style="--x:0;--y:0;--width:306" src="assets/lunch2-162.png"><canvas class="quiz-numbers" width="132" height="157" aria-hidden="true"></canvas><img class="quiz-report-arms" alt="" hidden style="--x:0;--y:0;--width:396" src="assets/arms-new.png"><img class="quiz-score-up" alt="급식 안먹고 공부한 보람이 있네..." hidden style="--x:0;--y:0;--width:579" src="assets/reaction-score-up.png"></div>
+<button class="lesson-skip" type="button" aria-label="수업 스킵" hidden></button>
+</section>
+<section class="lunch-scene" aria-label="친구들과 햄버거 식사" hidden>
+<img class="lunch-room" alt="" style="--x:288;--y:163;--width:384" src="assets/lunch-room-clean.png">
+<img class="lunch-friend-burger" alt="" style="--x:426;--y:261;--width:27.0" src="assets/lunch-bite-0.png">
+<img class="lunch-friend-burger" alt="" style="--x:510;--y:261;--width:27.0" src="assets/lunch-bite-0.png">
+<img class="lunch-room-burger" alt="" style="--x:432;--y:297;--width:27.0" src="assets/lunch-bite-0.png">
+<img class="lunch-dialogue" alt="우와, 진짜 맛있겠다…" style="--x:190;--y:389;--width:579" src="assets/lunch-dialogue.png">
+<img class="lunch-table" alt="" hidden style="--x:689;--y:271;--width:99" src="assets/lunch-table.png">
+<img class="lunch-burger" alt="" hidden style="--x:710;--y:286;--width:57" src="assets/lunch-bite-0.png">
+<button class="eat-button lunch-eat" type="button" hidden aria-label="Eat"><img class="eat-button-art" alt="" style="--x:0;--y:0;--width:84" src="assets/eat-button.png"></button>
+<div class="pc-invite" role="group" aria-label="PC방 갈래?" hidden>
+<img class="pc-invite-art" alt="" style="--x:0;--y:0;--width:579" src="assets/pc-invite.png">
+<button class="pc-choice pc-yes" type="button" aria-label="Yes"></button>
+<button class="pc-choice pc-no" type="button" aria-label="No"></button>
+</div>
+</section>
+<section class="pc-scene" aria-label="PC방. 방향키로 주인공 이동" hidden>
+<img class="pc-room" alt="" style="--x:180;--y:129;--width:606" src="assets/pc-room.png">
+<img class="pc-shadow" alt="" style="--x:277;--y:397;--width:42" src="assets/pc-shadow.png">
+<img class="pc-player" alt="주인공" style="--x:270;--y:340;--width:24" src="assets/pc-player.png">
+<img class="pc-end-blue" alt="오늘 짱잼 ㅋㅋㅋ" hidden style="--x:85;--y:146;--width:194" src="assets/pc-end-blue.png">
+<img class="pc-end-agree" alt="그니까 ㅋㅋ" hidden style="--x:303;--y:146;--width:150" src="assets/pc-end-agree.png">
+<img class="pc-end-green" alt="낼봐~~" hidden style="--x:342;--y:461;--width:110" src="assets/pc-end-green.png">
+<img class="pc-arrival" alt="저기 앉자" hidden style="--x:168;--y:463;--width:141.6" src="assets/pc-arrival.png">
+</section>
+<section class="pc-menu-scene" aria-label="PC방 음식 메뉴" hidden>
+<div class="pc-menu-board">
+<img class="pc-menu-art" alt="" style="--x:0;--y:0;--width:495" src="assets/new-109.png">
+<button type="button" class="pc-food" aria-label="치킨마요덮밥" data-food="치킨마요덮밥" style="--column:0;--row:0"></button>
+<button type="button" class="pc-food" aria-label="제육덮밥" data-food="제육덮밥" style="--column:1;--row:0"></button>
+<button type="button" class="pc-food" aria-label="김치볶음밥" data-food="김치볶음밥" style="--column:0;--row:1"></button>
+<button type="button" class="pc-food" aria-label="불고기덮밥" data-food="불고기덮밥" style="--column:1;--row:1"></button>
+<button type="button" class="pc-food" aria-label="비빔면" data-food="비빔면" style="--column:0;--row:2"></button>
+<button type="button" class="pc-food" aria-label="봉지라면" data-food="봉지라면" style="--column:1;--row:2"></button>
+</div>
+<button type="button" class="pc-skip-order" aria-label="주문하지 않고 넘어가기"><img class="pc-skip-art" alt="" style="--x:0;--y:0;--width:369" src="assets/pc-skip.png"></button>
+</section>
+<section class="pc-load-scene" aria-label="Dance with friends" hidden>
+<div class="pc-monitor-group">
+<img class="pc-load-monitor" alt="" style="--x:329;--y:97;--width:573" src="assets/pc-loading-framed.png">
+<div class="pc-load-instructions" hidden>
+<img class="pc-load-instructions-art" alt="Press the key shown on the screen." style="--x:375;--y:247;--width:434.4" src="assets/dance-79.png">
+</div>
+</div>
+<img class="pc-friend-blue" alt="오랜만에 한다 ㅋㅋㅋ" hidden style="--x:27;--y:175;--width:204.0" src="assets/pc-friend-blue.png">
+<img class="pc-friend-green" alt="집중하자~" hidden style="--x:30;--y:305;--width:175.2" src="assets/pc-friend-green.png">
+</section>
+<section class="dance-scene" aria-label="Dance with friends. 표시된 방향키를 제한 시간 안에 눌러요." hidden>
+<canvas width="191" height="147" aria-label="춤추는 친구들과 방향키 표시"></canvas>
+<div class="dance-chat" aria-live="polite"></div>
+</section>
+<section class="cafeteria-scene" aria-label="학교 급식" hidden>
+<img class="cafeteria-tray" alt="급식 식판" style="--x:302.5;--y:123;--width:354.99999999999994" src="assets/cafeteria-1-1.png">
+<div class="cafeteria-friends" hidden><img alt="파란 옷 친구" style="--x:374;--y:280;--width:27" src="assets/friend-blue.png"><img alt="초록 옷 친구" style="--x:548;--y:275;--width:27" src="assets/friend-green.png"></div>
+<img class="cafeteria-intro" alt="" hidden>
+<button class="eat-button cafeteria-eat" type="button" aria-label="Eat" hidden><img class="eat-button-art" alt="" style="--x:0;--y:0;--width:84" src="assets/eat-button.png"></button>
+</section>
+<section class="home-scene" aria-label="밤에 돌아온 내 방" hidden>
+<img class="home-room" alt="" style="--x:219;--y:106;--width:501" src="assets/home-92.png">
+<div class="home-chat" aria-label="친구들 단체 채팅" aria-live="polite" hidden>
+<img class="chat-row row-0" alt="" hidden style="--x:610;--y:129;--width:28.799999999999997" src="assets/chat-167.png">
+<img class="chat-row row-0" alt="" hidden style="--x:674;--y:129;--width:180.6" src="assets/chat-171.png">
+<img class="chat-row row-1" alt="" hidden style="--x:610;--y:179;--width:28.799999999999997" src="assets/chat-168.png">
+<img class="chat-row row-1" alt="" hidden style="--x:674;--y:179;--width:144.48" src="assets/chat-172.png">
+<img class="chat-row row-2" alt="" hidden style="--x:610;--y:229;--width:28.799999999999997" src="assets/chat-167.png">
+<img class="chat-row row-2" alt="" hidden style="--x:674;--y:229;--width:180.6" src="assets/chat-174.png">
+<img class="chat-row row-3" alt="" hidden style="--x:674;--y:279;--width:87.72" src="assets/chat-175.png">
+<img class="chat-row row-4" alt="" hidden style="--x:610;--y:329;--width:28.799999999999997" src="assets/chat-168.png">
+<img class="chat-row row-4" alt="" hidden style="--x:674;--y:329;--width:153.07999999999998" src="assets/chat-176.png">
+<img class="chat-row row-5" alt="" hidden style="--x:610;--y:379;--width:28.799999999999997" src="assets/chat-167.png">
+<img class="chat-row row-5" alt="" hidden style="--x:674;--y:379;--width:87.72" src="assets/chat-177.png">
+<div class="chat-choice" role="group" aria-label="오늘 고생했으니까 게임 한 판 할까?" hidden>
+<img class="chat-question-art" alt="" style="--x:0;--y:0;--width:191" src="assets/chat-178.png">
+<button type="button" class="lesson-choice chat-yes" aria-label="Yes"></button>
+<button type="button" class="lesson-choice chat-no" aria-label="No"></button></div>
+<img class="chat-accept" alt="" hidden style="--x:791.52;--y:441;--width:110.08" src="assets/chat-179.png">
+<img class="chat-decline" alt="" hidden style="--x:749.84;--y:441;--width:151.35999999999999" src="assets/chat-180.png">
+</div>
+<div class="home-study-desk" aria-label="책 위에 연필이 놓인 공부 책상" hidden>
+<img class="home-desk-art" alt="" style="--x:155;--y:110;--width:650.4" src="assets/home-97.png">
+<img class="home-pencil-art" alt="" style="--x:297;--y:193;--width:12.0" src="assets/study-pencil.png">
+</div>
+<div class="home-dialogue" aria-live="polite">
+<img class="home-line-182" alt="드디어 집에 왔네. 오늘 너무 힘든 하루였어." hidden style="--x:0;--y:0;--width:477.5" src="assets/chat-182.png">
+<div class="home-food-question" role="group" aria-label="시험 때문에 스트레스 받아… 불닭볶음면 먹을까?" hidden>
+<img class="home-food-art" alt="" style="--x:0;--y:0;--width:193" src="assets/chat-189.png">
+<button class="home-food-yes lesson-choice" type="button" aria-label="Yes"></button>
+<button class="home-food-no lesson-choice" type="button" aria-label="No"></button>
+</div>
+<img class="home-line-183" alt="재밌었다…… 이제 공부해야지……" hidden style="--x:0;--y:0;--width:477.5" src="assets/chat-183.png">
+<img class="home-line-184" alt="오늘 시험볼 때 공부 더 많이 해야겠다고 느꼈어." hidden style="--x:0;--y:0;--width:595.0" src="assets/chat-184.png">
+<img class="home-intro" alt="드디어 내 방… 공부해야 하는데 좀 쉬고 싶어 ㅠㅠ" style="--x:0;--y:0;--width:482.5" src="assets/home-93.png">
+<div class="home-question" role="group" aria-label="오늘 공부는 쉴까?" hidden>
+<img class="home-question-art" alt="" style="--x:0;--y:0;--width:495" src="assets/home-94.png">
+<button class="home-yes lesson-choice" type="button" aria-label="Yes"></button>
+<button class="home-no lesson-choice" type="button" aria-label="No"></button>
+</div>
+<img class="home-sleep" alt="잔다… zzzz" hidden style="--x:0;--y:0;--width:200.0" src="assets/home-98.png">
+<img class="home-study" alt="그래… 공부해야지 뭐… ㅠㅠ" hidden style="--x:0;--y:0;--width:412.5" src="assets/home-95.png">
+<div class="home-rest" role="group" aria-label="게임 한 판만 딱 할까?" hidden>
+<img class="home-rest-art" alt="ㅎㅎ 좀 쉬어야겠다. 게임 한 판만 딱 할까?" style="--x:0;--y:0;--width:498" src="assets/home-96.png">
+<button class="home-play-yes lesson-choice" type="button" aria-label="Yes"></button>
+<button class="home-play-no lesson-choice" type="button" aria-label="No"></button>
+</div>
+</div>
+</section>
+<section class="eating pc-meal" aria-label="피씨방 밥 먹기" hidden></section>
+<section class="eating home-meal" aria-label="불닭볶음면 먹기" hidden></section>
+<section class="intake-report" aria-label="섭취 리포트" hidden>
+<div class="intake-card">
+<h2 class="intake-title"></h2>
+<p class="intake-sub"></p>
+<div class="intake-rows"></div>
+<p class="intake-foods"></p>
+<button class="intake-ok" type="button">확인</button>
+</div>
+</section>
+<canvas class="night-dissolve" width="80" height="46" aria-hidden="true" hidden></canvas>
+<img class="night-zz" alt="zz" hidden style="--x:441.6;--y:245.6;--width:360.0" src="assets/night-zz.png">
+<img class="friend-heart-lost" alt="" hidden style="--x:0;--y:0;--width:21" src="assets/friend-heart-lost.png">
+<div class="game-over" hidden><img alt="GAME OVER" src="assets/new-191.png"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

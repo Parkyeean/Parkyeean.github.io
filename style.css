@@ -1,0 +1,798 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #000; }
+body { min-height: 100dvh; display: grid; place-items: center; }
+.screen {
+  position: relative;
+  width: min(100vw, 176.470588dvh);
+  aspect-ratio: 960 / 544;
+  overflow: hidden;
+  background: #000;
+}
+.hud {
+  position: absolute;
+  inset: 0;
+  transform: scale(.9);
+  transform-origin: center top;
+  pointer-events: none;
+}
+.screen img {
+  position: absolute;
+  display: block;
+  left: calc(var(--x) * 100% / 960);
+  top: calc(var(--y) * 1cqw / 9.6);
+  width: calc(var(--width) * 100% / 960);
+  height: auto;
+  image-rendering: pixelated;
+}
+.screen img[hidden] {
+  display: none;
+}
+.screen .classroom {
+  clip-path: inset(0 var(--room-right, 67.46242263%) 0 var(--room-left, 0%));
+}
+.screen .hand {
+  transform-origin: 50% 94.444444%;
+  transform: rotate(var(--clock-angle, -120deg));
+}
+.shop-room {
+  position: absolute;
+  inset: calc(192 * 1cqw / 9.6) 0 0;
+}
+.shop[data-scene="shop"] .shop-room {
+  transform-origin: top left;
+  transform: translate(27.775cqw, -5.9375cqw) scale(1.12);
+}
+.screen { container-type: inline-size; }
+.shop-room img { top: calc(var(--y) * 1cqw / 9.6); }
+.shop-customer {
+  animation: crowd-shift var(--crowd-duration, 3s) steps(1, end) var(--crowd-delay, 0s) infinite;
+}
+@keyframes crowd-shift {
+  0%, 100% { transform: none; }
+  28% { transform: translateX(.21cqw); }
+  45% { transform: translate(.21cqw, -.12cqw) scaleX(-1); }
+  65% { transform: translateX(-.21cqw) scaleX(-1); }
+  86% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-customer { animation: none; }
+}
+.shop-player, .shop-friend { transform: scaleX(var(--facing, 1)); }
+.screen .food-comment {
+  left: 50%;
+  top: 64%;
+  transform: translateX(-50%) scale(.8);
+  z-index: 2;
+  pointer-events: none;
+}
+.food-decision {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  width: calc(178 * 3 * .8 * 100% / 960);
+  aspect-ratio: 178 / 41;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+.screen .food-decision-art { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.food-decision button {
+  position: absolute;
+  top: 27%;
+  height: 40%;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.food-decision button:hover, .food-decision button:focus-visible { outline: 1px solid white; }
+.food-keep { left: 5%; width: 46%; }
+.food-change { left: 60%; width: 35%; }
+.shop-dialogue { transform: scale(.8); }
+.shop[data-scene="products"] .shop-room,
+.shop[data-scene="eating"] .shop-room { display: none; }
+.products { position: absolute; inset: 0; }
+.product-menu {
+  position: absolute;
+  inset: calc(var(--menu-top) * 1cqw / 9.6) 0 auto;
+  height: calc(var(--menu-height) * 1cqw / 9.6);
+  background: url("assets/product-panel.png") center / 100% 100% no-repeat;
+}
+.screen .product-menu-art { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.product-choice {
+  position: absolute;
+  left: var(--item-left);
+  top: var(--item-top);
+  width: var(--item-width);
+  height: var(--item-height);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.product-choice:focus-visible { outline: 2px solid #492b52; outline-offset: 2px; }
+.eating { position:absolute; inset:0; }
+.eat-button {
+  z-index: 2;
+  position: absolute;
+  left: 45.625%;
+  top: 80.555556%;
+  width: 8.75%;
+  height: 9.444444%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.screen .eat-button-art {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.eat-status { display: none; }
+.eat-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.pattern-heart {
+  position: absolute;
+  left: var(--heart-x);
+  top: var(--heart-y);
+  width: calc(13 * 100% / 320);
+  height: calc(11 * 100% / 180);
+  translate: -50% -50%;
+  background: var(--heart-sprite) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  transform: scale(var(--heart-scale));
+  transition: transform 150ms ease-out;
+}
+.eating[data-bites="4"] .pattern-heart { animation: heart-burst 700ms ease-out both; }
+@keyframes heart-burst {
+  0% { opacity: .9; transform: scale(var(--heart-scale)); }
+  28% { opacity: 1; transform: scale(calc(var(--heart-scale) * 1.22)); }
+  100% { opacity: 0; transform: translate(var(--burst-x), var(--burst-y)) scale(.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen .eat-food, .pattern-heart { transition: none; }
+  .eating[data-bites="4"] .pattern-heart { animation-duration: 1ms; }
+}
+.sleepy-class, .wake-lids { position: absolute; inset: 0; }
+.sleepy-class { background: black; }
+.sleepy-center { position: absolute; left: 30%; top: 29%; width: 40%; height: 40%; background: black; }
+.wake-lids { z-index: 2; pointer-events: none; background: black; }
+.lesson-text {
+  position: absolute;
+  left: 0;
+  top: calc(171 * 1cqw / 9.6);
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.lesson[data-teacher-wide] .teacher-speaking { position: absolute; inset: 0; transform: translateX(.3125cqw); }
+.speech-square {
+  animation: teacher-speech 1.15s steps(1, end) var(--speech-delay) infinite both;
+}
+@keyframes teacher-speech {
+  0%, 68%, 100% { opacity: 0; }
+  20%, 52% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .speech-square { animation: none; }
+}
+.screen .lesson-teacher {
+  width: calc(var(--teacher-width, 24) * 100% / 960);
+  clip-path: inset(0 0 var(--teacher-clip, 0%) 0);
+  z-index: auto;
+}
+.screen:has(.lesson:not([hidden])) .hud {
+  z-index: 4;
+}
+.lesson-clock {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform: scale(.9);
+  transform-origin: center top;
+}
+.finish-clock-motion { position: absolute; inset: 0; pointer-events: none; }
+.finish-clock-motion { animation: finish-clock-roll 720ms ease-out both; }
+@keyframes finish-clock-roll {
+  from { transform: translate(var(--finish-clock-start-x, 41.59cqw), var(--finish-clock-start-y, -.624cqw)) rotate(720deg) scale(.9); transform-origin: var(--finish-clock-origin, 49.43% 21.6%); }
+  to { transform: translate(0, 0) rotate(0deg) scale(1); transform-origin: var(--finish-clock-origin, 49.43% 21.6%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finish-clock-motion { animation: none; }
+}
+.lesson-hand { --clock-angle: 0deg; }
+.lesson-phone {
+  position: absolute;
+  left: 28.333333%;
+  top: 76.470588%;
+  width: 43.4375%;
+  aspect-ratio: 139 / 29;
+  z-index: 5;
+  overflow: hidden;
+}
+.screen .lesson-phone-card, .screen .lesson-study-card,
+.screen .lesson-resume-card, .screen .lesson-game-card { inset: 0; width: 100%; }
+.screen .lesson-phone-text { left: 7%; top: 10%; width: 44.028777%; }
+.lesson-choice {
+  position: absolute;
+  top: 58%;
+  height: 31%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.lesson-choice:hover, .lesson-choice:focus-visible {
+  outline: 1px solid white;
+  outline-offset: 1px;
+}
+.lesson-yes { left: 6%; width: 13%; }
+.lesson-no { left: 27.1%; width: 7.7%; }
+.lesson-phone:not([data-prompt="phone"]) { aspect-ratio: 140 / 34; }
+.lesson-phone:not([data-prompt="phone"]) .lesson-choice { top: 60%; height: 27%; }
+.lesson-phone:not([data-prompt="phone"]) .lesson-yes { left: 5.5%; width: 12.5%; }
+.lesson-phone:not([data-prompt="phone"]) .lesson-no { left: 28.5%; width: 8.2%; }
+.lesson-phone[data-prompt="memory"] { aspect-ratio: 193 / 46; }
+.lesson-phone[data-prompt="memory"] .lesson-phone-card { display: none; }
+.screen .lesson-memory-card { inset: 0; width: 100%; }
+.lesson-phone[data-prompt="memory"] .lesson-choice { top: 47%; height: 27%; }
+.lesson-phone[data-prompt="memory"] .lesson-yes { left: 4%; width: 8%; }
+.lesson-phone[data-prompt="memory"] .lesson-no { left: 20%; width: 7%; }
+.lesson-phone[data-prompt="reels"] { aspect-ratio: 139 / 34; }
+.lesson-phone[data-prompt="reels"] .lesson-choice { top: 51%; height: 40%; }
+.lesson-phone[data-prompt="reels"] .lesson-yes { left: 4%; width: 13%; }
+.lesson-phone[data-prompt="reels"] .lesson-no { left: 26%; width: 13%; }
+.lesson-device {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: black;
+}
+.lesson-phone-display {
+  position: absolute;
+  left: 47.34375%;
+  top: calc(307.5 * 1cqw / 9.6);
+  width: calc(177 * .8 * 100% / 960);
+  aspect-ratio: 59 / 131;
+  transform: translate(-50%, -50%);
+}
+.screen .lesson-phone-frame, .phone-pixels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.phone-reels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.phone-reel {
+  position: absolute;
+  left: calc(var(--x) * 100% / 960);
+  top: calc(var(--y) * 1cqw / 9.6);
+  width: calc(var(--width) * 100% / 960);
+  aspect-ratio: var(--reel-ratio);
+  pointer-events: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.screen .phone-reel img { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lesson-study { position: absolute; inset: 0; z-index: 2; }
+.study-book {
+  position: absolute;
+  left: 22.604167%;
+  top: 27.941176%;
+  width: 47.8125%;
+  aspect-ratio: 153 / 102;
+}
+.screen .study-page, .study-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.study-ink { touch-action: none; cursor: crosshair; }
+.study-pencil {
+  position: absolute;
+  left: 15%;
+  top: 52.573529%;
+  width: 3.4%;
+  height: 22.058824%;
+  background: transparent;
+  border: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.screen .study-pencil-art { inset: 0 0 0 auto; width: 46%; pointer-events: none; }
+.study-pencil.picked-up .study-pencil-art { opacity: .25; }
+.screen .held-pencil { pointer-events: none; translate: -55% 0; }
+.study-page-turn {
+  position: absolute;
+  top: 53%;
+  width: 3%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: max(16px, 2.5cqw);
+  line-height: 1;
+  cursor: pointer;
+}
+.study-previous { left: 19%; }
+.study-next { left: 71%; }
+.lesson-game-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: black;
+}
+.lesson-game {
+  transform: scale(.8);
+  transform-origin: center;
+  position: absolute;
+  left: 16.25%;
+  top: 32.55%;
+  width: 67.5%;
+  aspect-ratio: 216 / 96;
+  z-index: 2;
+}
+.screen .jump-background, .jump-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.jump-score {
+  position: absolute;
+  left: 5.2%;
+  top: 6.25%;
+  display: flex;
+  height: calc(7 * 100% / 96);
+  pointer-events: none;
+}
+.jump-score-digit {
+  height: 100%;
+  aspect-ratio: 6 / 7;
+  background-image: var(--score-digits);
+  background-repeat: no-repeat;
+  background-size: 1000% 100%;
+  background-position: var(--digit-position) 0;
+  image-rendering: pixelated;
+}
+.screen .jump-instruction {
+  left: 30.092593%;
+  top: 80.208333%;
+  width: 38.888889%;
+  height: auto;
+}
+.screen .night-zz { z-index: 21; }
+.screen .friend-heart-lost { z-index: 22; pointer-events: none; }
+.lesson-caffeine, .lesson-nap-line {
+  position: absolute;
+  left: 28.3%;
+  top: 76.3%;
+  width: 43.4%;
+  z-index: 5;
+}
+.lesson-caffeine { aspect-ratio: 207 / 51; }
+.lesson-nap-line { left: 32.6%; width: 34.8%; aspect-ratio: 148 / 29; }
+.screen .caffeine-question-art, .screen .nap-card { inset: 0; width: 100%; }
+.lesson-caffeine .lesson-choice { top: 45%; height: 23%; }
+.caffeine-yes { left: 46%; width: 9%; }
+.caffeine-no { left: 61%; width: 8%; }
+.solo-lunch-question {
+  position: absolute;
+  left: 24.375%;
+  top: 76%;
+  width: 51.25%;
+  aspect-ratio: 246 / 71;
+}
+.screen .solo-lunch-art { inset: 0; width: 100%; }
+.solo-lunch-question .lesson-choice { top: 32%; height: 20%; }
+.solo-follow { left: 2.5%; width: 20%; }
+.solo-eat { left: 27%; width: 48%; }
+.break-invite {
+  position: absolute;
+  left: calc(275 * 100% / 960);
+  top: calc(416 * 1cqw / 9.6);
+  width: calc(417 * 100% / 960);
+  aspect-ratio: 139 / 29;
+}
+.screen .break-card { inset: 0; width: 100%; }
+.break-invite .lesson-choice { top: 39%; height: 32%; }
+.break-yes { left: 43.9%; width: 13%; }
+.break-no { left: 67%; width: 10%; }
+.break-invite[data-lunch="true"] { aspect-ratio: 193 / 46; }
+.break-invite[data-lunch="true"] .lesson-choice { top: 47%; height: 27%; }
+.break-invite[data-lunch="true"] .break-yes { left: 4%; width: 8%; }
+.break-invite[data-lunch="true"] .break-no { left: 20%; width: 7%; }
+.break-invite[data-day-two-lunch] { aspect-ratio: 241 / 49; }
+.break-invite[data-day-two-lunch] .lesson-choice { top: 49%; height: 24%; }
+.break-invite[data-day-two-lunch] .break-yes { left: 4%; width: 6%; }
+.break-invite[data-day-two-lunch] .break-no { left: 15.5%; width: 6%; }
+.lesson-break[data-studying] .break-friend { display: none; }
+.lesson-break[data-seated] .break-seated,
+.lesson-break[data-walk-to-lunch] .break-seated { display: none; }
+.lesson-break[data-seated] .break-friend {
+  animation: none;
+  clip-path: inset(0 0 67% 0);
+}
+.lesson-break[data-seated] .break-friend-blue { --x: 549 !important; --y: 230 !important; }
+.lesson-break[data-seated] .break-friend-green { --x: 342 !important; --y: 288 !important; }
+.break-friend { animation: arrive-at-desk 550ms steps(8, end) both; }
+.break-friend-green { animation-delay: 85ms; }
+@keyframes arrive-at-desk {
+  from { transform: translateY(-4.2cqw); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .break-friend { animation: none; }
+}
+.mirror-question { position: absolute; left: 28.65%; top: 76.47%; width: 43.77%; aspect-ratio: 191 / 43; z-index: 5; }
+.screen .mirror-art { inset: 0; width: 100%; }
+.mirror-question button { top: 48%; height: 43%; }
+.mirror-yes { left: 32%; width: 9%; }
+.mirror-no { left: 42%; width: 11%; }
+.quiz-dialogue { z-index: 5; }
+.quiz-pause { position: absolute; inset: 0; z-index: 12; background: #000; }
+.screen:has(.quiz-pause:not([hidden])) .hud { z-index: 13; }
+.quiz-desk {
+  position: absolute;
+  left: 33.27%;
+  top: 37.13%;
+  width: 38.25%;
+  aspect-ratio: 204 / 140;
+  z-index: 5;
+}
+.screen .quiz-desk-art, .screen .quiz-report-art, .screen .quiz-call-art { inset: 0; width: 100%; }
+.screen .quiz-pencil {
+  left: calc(128 * 100% / 204);
+  top: calc(65 * 100% / 140);
+  width: calc(31 * 100% / 204);
+  transform-origin: 6% 91%;
+  animation: quiz-write 480ms steps(4, end) infinite alternate;
+}
+.screen .quiz-hand { clip-path: inset(55.714286% 29.901961% 37.142857% 65.196078%); }
+@keyframes quiz-write {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen .quiz-pencil { animation: none; }
+}
+.quiz-report { position: absolute; }
+.quiz-call {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.quiz-call { left: calc(286.5 * 100% / 960); top: calc(99.8 * 1cqw / 9.6); width: calc(366 * .75 * 100% / 960); aspect-ratio: 366 / 62; }
+.quiz-report { left: 37.134%; top: 30.74%; width: 23.922%; aspect-ratio: 132 / 157; z-index: 6; }
+.screen .quiz-score-up { left: 50%; top: 104%; translate: -50% 0; width: 135%; }
+.screen .quiz-report-paper { left: calc(17.5 * 100% / 132); top: calc(2 * 100% / 157); width: calc(97 * 100% / 132); }
+.screen .quiz-report-arms { left: 0; top: auto; bottom: 0; width: 100%; }
+.screen .quiz-followup-art { left: calc(15 * 100% / 132); top: 0; width: calc(102 * 100% / 132); }
+.quiz-numbers { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.lesson:has(.quiz-desk:not([hidden]), .quiz-report:not([hidden])) .lesson-room,
+.lesson:has(.quiz-desk:not([hidden]), .quiz-report:not([hidden])) .lesson-backdrop,
+.lesson:has(.quiz-desk:not([hidden]), .quiz-report:not([hidden])) .lesson-teacher,
+.lesson:has(.quiz-desk:not([hidden]), .quiz-report:not([hidden])) .lesson-podium,
+.lesson:has(.quiz-desk:not([hidden]), .quiz-report:not([hidden])) .lesson-student,
+.lesson:has(.quiz-desk:not([hidden]), .quiz-report:not([hidden])) .lesson-clock { visibility: hidden; }
+.lesson-skip {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  z-index: 6;
+  padding: .4em .6em;
+  border: 1px solid #a8a8a8;
+  background: #000;
+  color: #fff;
+  font-size: clamp(12px, 1.35cqw, 24px);
+  cursor: pointer;
+}
+.lunch-scene, .pc-scene, .pc-menu-scene, .pc-load-scene { position: absolute; inset: 0; }
+.pc-invite {
+  position: absolute;
+  left: 19.79%;
+  top: 71.5%;
+  width: 60.3125%;
+  aspect-ratio: 193 / 41;
+}
+.screen .pc-invite-art { inset: 0; width: 100%; }
+.pc-choice {
+  position: absolute;
+  top: 22%;
+  height: 26%;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.pc-choice:hover, .pc-choice:focus-visible { border-color: white; }
+.pc-yes { left: 67%; width: 8.5%; }
+.pc-no { left: 83%; width: 7.5%; }
+.pc-menu-board { position: absolute; left: 9%; top: 19.2%; width: 51.5625%; aspect-ratio: 165 / 135; }
+.screen .pc-menu-art { inset: 0; width: 100%; }
+.pc-food {
+  position: absolute;
+  left: calc(3.5% + var(--column) * 47.3%);
+  top: calc(15.4% + var(--row) * 28%);
+  width: 45%;
+  height: 26.5%;
+  background: transparent;
+  border: 0;
+}
+.pc-food:enabled { cursor: pointer; }
+.pc-food:enabled:hover, .pc-food:focus-visible { outline: 2px solid white; }
+.pc-skip-order {
+  position: absolute;
+  left: 60.2%;
+  top: 82%;
+  width: 30.76%;
+  aspect-ratio: 123 / 32;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.screen .pc-skip-art { inset: 0; width: 100%; }
+.pc-monitor-group { position:absolute; inset:0; transform:scale(.9); transform-origin:64.1% 58.3%; }
+.pc-load-instructions { position: absolute; inset: 0; }
+.pc-load-instructions::before {
+  content: "";
+  position: absolute;
+  left: 37.4%;
+  top: 44%;
+  width: 53%;
+  height: 23%;
+  background: #fff;
+}
+.dance-scene, .dance-chat { position: absolute; inset: 0; }
+.dance-scene canvas { position: absolute; left: 20.15625%; top: 18%; width: 59.6875%; transform: scale(.9); image-rendering: pixelated; }
+.dance-chat { pointer-events: none; }
+.home-scene, .home-study-desk { position: absolute; inset: 0; }
+.home-chat { position: absolute; inset: 0; }
+.home-scene:has(.home-chat:not([hidden])) .home-room { left: 6.8%; top: 22.7%; width: 52%; }
+.chat-choice { position: absolute; left: 64%; top: 81%; width: 30%; aspect-ratio: 191 / 43; }
+.screen .chat-question-art { inset: 0; width: 100%; }
+.chat-choice button { top: 49%; height: 45%; }
+.chat-yes { left: 1%; width: 13%; }
+.chat-no { left: 20%; width: 11%; }
+.home-study-desk { background: black; }
+.night-dissolve {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  z-index: 20;
+}
+.home-dialogue {
+  position: absolute;
+  left: calc(469.5 * 100% / 960);
+  top: calc(427 * 1cqw / 9.6);
+  width: 100%;
+}
+.home-question, .home-rest, .home-food-question { position: absolute; top: 0; left: 0; translate: -50% 0; }
+.home-question { width: calc(165 * 2.5 * 100% / 960); aspect-ratio: 165 / 33; }
+.home-rest { width: calc(166 * 2.5 * 100% / 960); aspect-ratio: 166 / 42; }
+.screen .home-dialogue > img { left: 0; top: 0; translate: -50% 0; }
+.screen .home-question-art, .screen .home-rest-art, .screen .home-food-art { inset: 0; width: 100%; }
+.home-food-question {
+  width: calc(482.5 * 100% / 960);
+  aspect-ratio: 193 / 45;
+}
+.home-food-question .lesson-choice { top: 53%; height: 35%; }
+.home-food-yes { left: 43%; width: 10.5%; }
+.home-food-no { left: 58%; width: 9%; }
+.home-rest .lesson-choice { top: 52%; height: 25%; }
+.home-play-yes { left: 66%; width: 12%; }
+.home-play-no { left: 87%; width: 9%; }
+.home-question .lesson-choice { top: 23%; height: 34%; }
+.home-yes { left: 57%; width: 12%; }
+.home-no { left: 76%; width: 12%; }
+.cafeteria-scene { position: absolute; inset: 0; }
+.screen .cafeteria-intro { left: 50%; top: 78%; width: 44%; translate: -50% 0; }
+.screen .cafeteria-intro[src$="105.png"] { width: 16%; }
+.cafeteria-scene .cafeteria-eat { left: 71.75%; top: 43.25%; width: 14.375%; height: 10%; }
+.cafeteria-eat .eat-button-art { object-fit: contain; }
+.lunch-scene .lunch-eat { left: 45.625%; top: 73.5%; }
+.screen .lunch-bird { transform: scaleX(var(--facing, 1)); }
+.outdoors {
+  position: absolute;
+  inset: 0;
+}
+.screen .outdoors-frame { left: 0; top: 23.7%; width: 100%; }
+.screen .player, .screen .hall-friend {
+  transform: scaleX(var(--facing, 1));
+}
+
+.product-menu { background-color: white; }
+.product-menu .product-menu-art,
+.product-menu .product-choice { scale: .8; }
+.product-menu .product-choice {
+  left: calc(10% + .8 * var(--item-left) - .1 * var(--item-width));
+  top: calc(10% + .8 * var(--item-top) - .1 * var(--item-height));
+}
+.pc-skip-order { scale: .8; }
+.home-scene > .lesson-game-stage { background: rgba(0,0,0,.32); }
+.home-scene > .lesson-game-stage .lesson-game { top: 30%; }
+.home-dialogue .home-food-question { width: 40%; top: -2cqw; }
+.cafeteria-friends img { animation: arrive-at-desk 650ms steps(8,end) both; }
+
+.screen .study-sleeper { display: none; }
+.lesson-break[data-studying] .study-sleeper { display: block; }
+.lesson[data-day="2"] :is(.quiz-announcement,.quiz-instructions,.quiz-call) { left: 50%; translate: -50% 0; }
+.lunch-friend-burger, .lunch-room-burger, .lunch-burger, .cafeteria-tray { scale: .8; }
+.dance-chat { display: flex; flex-direction: column; align-items: flex-end; gap: 2cqw; padding: 13% 2% 0 0; }
+.screen .dance-chat img { position: static; }
+
+.hp-status { position:absolute; left:.8333%; top:2.206%; width:27.5%; aspect-ratio:89/19; }
+.screen .hp-status > img { inset:0; width:100%; }
+.hp-fill { position:absolute; left:30.337%; top:36.842%; width:43.82%; height:15.789%; display:grid; grid-template-columns:repeat(10, 1fr); column-gap:2.5641%; }
+.hp-fill span { background:url("assets/hp-v2-cell.png") center / 100% 100%; image-rendering:pixelated; opacity:.15; }
+.hp-fill .filled { opacity:1; }
+.hp-value { position:absolute; left:79%; right:1%; top:2%; height:79%; display:flex; align-items:center; justify-content:center; }
+.screen .hp-value img { position:static; width:auto; max-width:33.333%; height:auto; max-height:100%; flex:1 1 0; min-width:0; filter:brightness(0) invert(1); }
+.hp-status.changed .hp-value img { filter:brightness(0); }
+.money-value { position:absolute; color:white; font:bold 1.95cqw/1 monospace; }
+.money-value { left:37.8%; top:3.4%; background:transparent; padding:0 .2cqw; }
+.hp-status.changed > img { content:url("assets/hp-v2-flash31.png"); }
+.money-value.changed { color:#383838; }
+.screen .money.changed { content:url("assets/money-flash31.png"); }
+.screen .hearts.changed { content:var(--flash-art); }
+.screen .day3-frame { display:none; }
+.lesson[data-day="3"] .day3-frame { display:block; }
+.game-over { position:absolute; inset:0; z-index:40; background:black; }
+.screen .game-over img { left:50%; top:50%; width:36.5%; translate:-50% -50%; }
+
+.money-value { width:10.5%; height:4.4%; display:flex; align-items:center; }
+.money-value[hidden] { display:none; }
+
+/* ── 가격표 · 돈 부족 ── */
+.product-choice::after, .pc-food::after {
+  content: none;
+  position: absolute; left: 50%; bottom: -2.2cqw; translate: -50% 0;
+  padding: .15cqw .5cqw; background: #000; color: #fff;
+  font: 1.25cqw/1.2 monospace; white-space: nowrap; pointer-events: none;
+}
+.pc-food::after { bottom: .4cqw; content: none; }
+.product-choice.unaffordable, .pc-food.unaffordable { background: rgba(0,0,0,.55); cursor: not-allowed; }
+.product-choice.unaffordable::after, .pc-food.unaffordable::after { content: "돈 부족"; color: #ff472d; }
+.pc-food.unaffordable::after { content: "돈 부족"; }
+.skip-meal {
+  position: absolute; left: 50%; bottom: 6%; translate: -50% 0;
+  padding: .6cqw 1.4cqw; border: .3cqw solid #fff; background: #000; color: #fff;
+  font: 1.6cqw/1.2 monospace; cursor: pointer;
+}
+
+/* ── 섭취 리포트 ── */
+.intake-report { position: absolute; inset: 0; z-index: 45; display: grid; place-items: center; background: rgba(0,0,0,.82); }
+.intake-report[hidden] { display: none; }
+.intake-card { width: 62%; padding: 2cqw 2.6cqw; border: .35cqw solid #fff; background: #000; color: #fff; font: 1.5cqw/1.45 monospace; }
+.intake-title { margin: 0 0 .4cqw; font-size: 2.3cqw; }
+.intake-sub { margin: 0 0 1.4cqw; color: #a8a8a8; }
+.intake-row { display: grid; grid-template-columns: 8cqw 1fr 15cqw; align-items: center; gap: 1.2cqw; margin: .7cqw 0; }
+.intake-bar { height: 1.4cqw; border: .2cqw solid #fff; }
+.intake-bar span { display: block; height: 100%; background: #fff; }
+.intake-bar span.over { background: #ff472d; }
+.intake-palm { letter-spacing: .3cqw; color: #ffb000; }
+.intake-value { text-align: right; }
+.intake-foods { margin: 1.4cqw 0; color: #a8a8a8; font-size: 1.25cqw; }
+.intake-ok { padding: .5cqw 1.6cqw; border: .25cqw solid #fff; background: #000; color: #fff; font: inherit; cursor: pointer; }
+.intake-ok:hover, .intake-ok:focus-visible { background: #fff; color: #000; }
+
+/* ── 소지금 숫자: 초기 화면 20000과 같은 위치·자간 (64x20 지갑 기준 x=17+6i, y=5, 3배) ── */
+.hud .money-value {
+  left: calc(367 * 100% / 960); top: calc(27 * 1cqw / 9.6);
+  width: calc(108 * 100% / 960); height: calc(21 * 1cqw / 9.6);
+  padding: 0; display: flex; align-items: flex-start; gap: 0; font: inherit;
+}
+.screen .money-value img { position: static; width: calc(100% / 6); height: 100%; image-rendering: pixelated; }
+.money-value.changed img { filter: brightness(.22); }
+
+/* ── 가격표 ── */
+.price-tag { position: absolute; z-index: 20; pointer-events: none; }
+.price-tag[hidden] { display: none; }
+.screen .price-tag img { position: static; width: 100%; height: auto; image-rendering: pixelated; }
+.price-tag-text { display: flex; flex-direction: column; aspect-ratio: 68 / 30; background: #fff; border: .2cqw solid #000; padding: .2cqw .6cqw; font: 1.6cqw/1.2 monospace; justify-content: center; }
+.price-tag-text b { color: #2a6cf0; font-weight: normal; } .price-tag-text i { color: #e51718; font-style: normal; }
+
+/* 걷기 포즈가 바뀔 때 늘어나 보이지 않게 */
+.screen .hall-friend, .screen .shop-friend, .screen .shop-player, .screen .shop-customer, .screen .player { object-fit: contain; object-position: bottom; }
+
+/* 미니게임 GAME OVER 때도 상단 메뉴바는 보이게 */
+.screen:has(.game-over:not([hidden])) .hud { z-index: 41; }
+
+/* 직접 추가한 글자 크기 통일 (게임 대사 글자 크기에 맞춤) */
+.intake-card { font-size: 1.9cqw; }
+.intake-title { font-size: 2.4cqw; }
+.intake-foods, .intake-sub { font-size: 1.9cqw; }
+.skip-meal, .lesson-skip { font-size: 1.9cqw; }
+.product-choice.unaffordable::after { font-size: 1.9cqw; bottom: -3cqw; }
+
+/* 화면 비율 16:9 */
+.screen { width: min(100vw, 177.777778dvh); aspect-ratio: 16 / 9; }
+/* HP 상자 높이를 돈·하트 상자와 같게 (높이 60, 위 12) */
+.hp-status { left: calc(8 * 100% / 960); top: calc(12 * 1cqw / 9.6); width: calc(281 * 100% / 960); aspect-ratio: 89 / 19; }
+/* 하트 상자도 같은 높이(60)로 */
+.screen .hud .hearts { width: calc(236 * 100% / 960); }
+
+/* ── 상단 메뉴바: 시안과 같은 위치·크기 (960×540 기준, 축소 없음) ── */
+.hud { transform: none; }
+.hud .hp-status { left: calc(24 * 100% / 960) !important; top: calc(14.3 * 100% / 540) !important; width: calc(270 * 100% / 960) !important; height: calc(48 * 100% / 540) !important; aspect-ratio: auto !important; }
+.screen .hud .hp-status > img { height: 100%; }
+.screen .hud .money { left: calc(333 * 100% / 960); top: calc(14.3 * 100% / 540); width: calc(156 * 100% / 960); height: calc(48 * 100% / 540); }
+.hud .money-value { left: calc((333 + 17 * 2.4375) * 100% / 960); top: calc((14.3 + 5 * 2.4) * 100% / 540); width: calc(6 * 2.4375 * 6 * 100% / 960); height: calc(7 * 2.4 * 100% / 540); }
+.screen .hud .hearts { left: calc(525 * 100% / 960); top: calc(14.3 * 100% / 540); width: calc(201 * 100% / 960); height: calc(48 * 100% / 540); }
+.screen .hud .day { left: calc(791 * 100% / 960); top: calc(28 * 100% / 540); width: calc(71 * 100% / 960); }
+.screen .hud .clock { left: calc(876 * 100% / 960); top: calc(17 * 100% / 540); width: calc(65 * 100% / 960); }
+.screen .hud .hand { left: calc(907 * 100% / 960); top: calc(23 * 100% / 540); width: calc(3.1 * 100% / 960); }
+/* 그림 안의 투명 여백을 빼고, 보이는 회색 판이 시안 상자에 딱 맞게 */
+.hud .hp-status { left: calc(20.9 * 100% / 960) !important; top: calc(14.3 * 100% / 540) !important; width: calc(273 * 100% / 960) !important; height: calc(53.6 * 100% / 540) !important; }
+.screen .hud .money { left: calc(330 * 100% / 960); top: calc(11.1 * 100% / 540); width: calc(192 * 100% / 960); height: calc(64 * 100% / 540); }
+.hud .money-value { left: calc(381 * 100% / 960); top: calc(27.1 * 100% / 540); width: calc(108 * 100% / 960); height: calc(22.4 * 100% / 540); }
+.screen .hud .hearts { left: calc(522 * 100% / 960); top: calc(11.3 * 100% / 540); width: calc(204 * 100% / 960); height: calc(51 * 100% / 540); }
+
+/* 매점 메뉴를 0.8배로 줄이지 않고 원래 크기로 (시안과 같은 크기) */
+.product-menu .product-menu-art, .product-menu .product-choice { scale: 1; }
+.product-menu .product-choice { left: var(--item-left); top: var(--item-top); }
+
+/* 화면을 위쪽에 붙임 (위 검은 여백 없애기) */
+body { place-items: start center; }
+
+/* 수업 시계: 위의 하루 시계와 같은 크기·같은 세로줄 */
+.lesson-clock { transform: none; }
+.screen .lesson-clock .lesson-clock-face, .screen .lesson-clock .lesson-clock-rainbow { left: calc(876 * 100% / 960); top: calc(90 * 100% / 540); width: calc(65 * 100% / 960); }
+.screen .lesson-clock .lesson-hand { left: calc(907 * 100% / 960); top: calc(96 * 100% / 540); width: calc(3.1 * 100% / 960); }
+.screen .lesson-clock .lesson-clock-label { left: auto !important; right: calc((960 - 862) * 100% / 960); top: calc(107 * 100% / 540); }
+
+/* 두 시계 간격 (지름의 약 20%) */
+.screen .lesson-clock .lesson-clock-face, .screen .lesson-clock .lesson-clock-rainbow { top: calc(95 * 100% / 540); }
+.screen .lesson-clock .lesson-hand { top: calc(101 * 100% / 540); }
+.screen .lesson-clock .lesson-clock-label { top: calc(112 * 100% / 540); }
+/* GAME OVER 때도 수업 시계 보이게 */
+.screen:has(.game-over:not([hidden])) .lesson-clock { z-index: 42; }
+/* "그대로 선택한다" 패널을 흰 띠 선 아래로 조금 내림 */
+.food-decision { bottom: 0; }
+/* 공부 중 엎드린 학생을 책상에 붙임 */
+.lesson-break .study-sleeper, .lesson-break .break-seated { translate: 0 .42cqw; }
+/* 마라탕/불닭 질문 말풍선을 그림에서 조금 띄움 */
+.home-dialogue .home-food-question { top: 1.2cqw; }
+/* 집에서 먹는 불닭 크기 50% */
+/* (그림자 DOM 안 스타일은 game.js 템플릿에서 처리) */
+/* "나눠 줄 거 있다" 말풍선을 그림에서 띄움 */
+.screen .report-teacher-line { top: calc(80 * 100% / 540); }
+/* 새 팔 그림 비율 그대로 (138x52) */
+.screen .quiz-report-arms { left: calc(-3 * 100% / 132); width: calc(138 * 100% / 132); }
+
+/* 화면이 넘어갈 때 자동으로 생기는 선택 네모 없애기 (마우스를 올렸을 때만 표시) */
+.lesson-choice:focus-visible:not(:hover), .pc-choice:focus-visible:not(:hover), .food-decision button:focus-visible:not(:hover),
+.product-choice:focus-visible, .eat-button:focus-visible, .intake-ok:focus-visible:not(:hover) { outline: none; border-color: transparent; }
+/* "오늘 고생했으니까 게임 한 판 할까?" 1.2배 */
+.chat-choice { left: 58%; width: 36%; }
+
+.story-screen { position: absolute; inset: 0; z-index: 44; background: #000; cursor: pointer; }
+.story-white { position: absolute; left: 12.15%; top: 11.25%; width: 74.53%; height: 75%; background: #fff; display: grid; place-items: center; }
+.story-white img { width: 85%; image-rendering: pixelated; }
+.story-white img.after { width: 85%; }
+
+.food-decision { bottom: -1.2%; }
+
+.intake-report { background: #000; }
+.intake-card { all: unset; position: absolute; inset: 0; display: grid; place-items: center; }
+.intake-canvas { width: 68%; image-rendering: pixelated; }
+.intake-ok { position: absolute; right: 4%; bottom: 5%; }
+
+/* 수업 스킵: 오른쪽 맨 아래 아주 작은 흰 점 */
+.screen .lesson-skip { right: 2%; bottom: .6%; width: .26cqw; height: .26cqw; min-width: 3px; min-height: 3px; padding: 0; border: none; border-radius: 50%; background: #fff; opacity: 1; }

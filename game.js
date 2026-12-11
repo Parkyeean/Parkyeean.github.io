@@ -2866,7 +2866,7 @@ pcOptions.forEach(option => option.addEventListener("click", () => {
 const priceTagArt = {
   "컵라면": "price-192", "짜파게티": "price-193", "불닭볶음면": "price-194", "핫바": "price-195",
   "편의점빵": "price-196", "과자": "price-197", "초코송이": "price-198", "편의점 떡볶이": "price-199",
-  "삼각김밥": "price-200", "에너지드링크": "price-201", "반숙란": "price-202", "바나나": "price-203", "녹차": "price-204",
+  "삼각김밥": "price-200", "에너지드링크": "price-201", "반숙란": "price-202", "바나나": "price-203", "녹차": "price-204", "카페라떼": "price-latte", "편의점커피": "price-coffee", "딸기 샌드위치": "price-sandwich",
 };
 const priceTag = document.createElement("div");
 priceTag.className = "price-tag";

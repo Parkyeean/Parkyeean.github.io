@@ -986,7 +986,6 @@ function advanceDay() {
   renderMoney();
   breakShopVisit = false;
   caffeineTripPlanned = false;
-  soloLunchTrip = false; // 전날 혼밥 상태가 남아 아침 복도에서 오른쪽으로 못 가던 문제
   day = day === staffOutfits.length ? 1 : day + 1;
   dayLabel.src = schoolAssets["day" + day].src;
   dayLabel.alt = `${day}일차`;
@@ -2867,7 +2866,7 @@ pcOptions.forEach(option => option.addEventListener("click", () => {
 const priceTagArt = {
   "컵라면": "price-192", "짜파게티": "price-193", "불닭볶음면": "price-194", "핫바": "price-195",
   "편의점빵": "price-196", "과자": "price-197", "초코송이": "price-198", "편의점 떡볶이": "price-199",
-  "삼각김밥": "price-200", "에너지드링크": "price-201", "반숙란": "price-202", "바나나": "price-203", "녹차": "price-204", "카페라떼": "price-latte",
+  "삼각김밥": "price-200", "에너지드링크": "price-201", "반숙란": "price-202", "바나나": "price-203", "녹차": "price-204",
 };
 const priceTag = document.createElement("div");
 priceTag.className = "price-tag";
